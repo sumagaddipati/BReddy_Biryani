@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="B Reddy Biryani's Full Menu — Chicken Biryani, Mutton Biryani, Starters, Tandoor, Curries in Narapally, Hyderabad.">
+  <title>Menu — B Reddy Biryani's</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --bg:#0f0f0f; --bg2:#161616; --bg3:#1c1c1c;
+      --accent:#ff8c00; --text:#ffffff; --text2:#cfcfcf; --text3:#888888;
+      --border:rgba(255,140,0,0.15); --card-bg:#181818;
+      --glass:rgba(15,15,15,0.85);
+      --font-display:'Playfair Display',Georgia,serif;
+      --font-body:'Jost',sans-serif;
+      --font-accent:'Cormorant Garamond',Georgia,serif;
+    }
+    [data-theme="light"] {
+      --bg:#f5f0eb; --bg2:#ede7df; --bg3:#e0d8ce;
+      --text:#1a1209; --text2:#3d2f1e; --text3:#7a6a58;
+      --card-bg:#ede7df; --glass:rgba(245,240,235,0.9);
+      --border:rgba(255,140,0,0.25);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden;transition:background .4s,color .4s}
+    img{display:block;width:100%;height:100%;object-fit:cover}
+    a{text-decoration:none;color:inherit}
+    ul{list-style:none}
+    button{cursor:pointer;border:none;background:none;font-family:inherit}
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:var(--bg)}
+    ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+    .nav-logo{font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--accent);letter-spacing:1px}
+    .nav-logo span{color:var(--text)}
+    .nav-links{display:flex;gap:2rem;align-items:center}
+    .nav-links a{font-size:.82rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--text2);position:relative;padding-bottom:4px;transition:color .3s}
+    .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;background:var(--accent);transition:width .3s}
+    .nav-links a:hover{color:var(--text)}
+    .nav-links a:hover::after{width:100%}
+    .nav-right{display:flex;align-items:center;gap:1rem}
+    .theme-toggle{width:44px;height:24px;background:var(--bg3);border-radius:12px;border:1px solid var(--border);position:relative;cursor:pointer}
+    .theme-toggle::after{content:'🌙';position:absolute;left:3px;top:50%;transform:translateY(-50%);font-size:13px;transition:left .3s}
+    [data-theme="light"] .theme-toggle::after{content:'☀️';left:calc(100% - 20px)}
+    .hamburger{display:none;flex-direction:column;gap:5px;padding:4px}
+    .hamburger span{display:block;width:22px;height:2px;background:var(--text);transition:transform .3s,opacity .3s}
+    .hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .hamburger.active span:nth-child(2){opacity:0}
+    .hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .mobile-menu{display:none;position:fixed;top:72px;left:0;right:0;background:var(--glass);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:1.5rem 5%;flex-direction:column;gap:1.2rem;z-index:999}
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{font-size:.95rem;letter-spacing:2px;text-transform:uppercase;color:var(--text2)}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    /* SECTION LABEL */
+    .section-label{font-family:var(--font-accent);font-size:.88rem;color:var(--accent);letter-spacing:4px;text-transform:uppercase;font-style:italic;display:block;margin-bottom:.6rem}
+    .section-divider{width:50px;height:2px;background:var(--accent);margin:.8rem 0}
+    .section-divider.center{margin:.8rem auto}
+
+    /* MENU PAGE */
+    .menu-page{padding-top:72px;min-height:100vh}
+
+    /* HERO */
+    .menu-hero{position:relative;text-align:center;padding:80px 5% 55px;overflow:hidden;background:var(--bg2)}
+    .menu-hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=1600&q=50') center/cover no-repeat;opacity:.08}
+    .menu-hero-content{position:relative;z-index:1}
+    .menu-hero h1{font-family:var(--font-display);font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;margin-bottom:1rem;letter-spacing:-1px}
+    .menu-hero p{color:var(--text2);max-width:480px;margin:0 auto;font-size:.95rem;line-height:1.8}
+
+    /* CATEGORIES */
+    .menu-categories{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;padding:1.4rem 5%;background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:72px;z-index:100}
+    .cat-btn{padding:8px 18px;border:1.5px solid var(--border);border-radius:2px;font-size:.74rem;letter-spacing:2px;text-transform:uppercase;color:var(--text3);background:transparent;font-family:var(--font-body);cursor:pointer;transition:all .25s}
+    .cat-btn.active,.cat-btn:hover{background:var(--accent);border-color:var(--accent);color:#0f0f0f;font-weight:700}
+
+    /* SECTIONS */
+    .menu-section{padding:3rem 5%;max-width:1400px;margin:0 auto;border-bottom:1px solid var(--border)}
+    .menu-section:last-of-type{border-bottom:none}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2rem;padding-bottom:.9rem;border-bottom:1px solid var(--border);position:relative}
+    .section-head::after{content:'';position:absolute;bottom:-1px;left:0;width:55px;height:2px;background:var(--accent)}
+    .section-head h2{font-family:var(--font-display);font-size:clamp(1.4rem,2.5vw,1.9rem);display:flex;align-items:center;gap:.5rem}
+    .s-count{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--text3);font-family:var(--font-body)}
+
+    /* CARDS GRID */
+    .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.3rem}
+
+    /* CARD */
+    .dish-card{background:var(--card-bg);border:1px solid var(--border);border-radius:4px;overflow:hidden;cursor:pointer;transition:transform .35s cubic-bezier(.4,0,.2,1),border-color .3s,box-shadow .35s}
+    .dish-card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+    .card-img{height:205px;overflow:hidden;position:relative}
+    .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+    .dish-card:hover .card-img img{transform:scale(1.1)}
+    .card-zoom{position:absolute;inset:0;background:rgba(255,140,0,.18);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;font-size:1.8rem}
+    .dish-card:hover .card-zoom{opacity:1}
+    .card-body{padding:1.2rem}
+    .card-stars{display:flex;gap:2px;margin-bottom:.4rem}
+    .star{color:var(--accent);font-size:.68rem}
+    .star.e{color:var(--text3)}
+    .rating-num{font-size:.68rem;color:var(--text3);margin-left:3px}
+    .card-body h3{font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:.4rem;line-height:1.3}
+    .card-body p{font-size:.8rem;color:var(--text3);line-height:1.65;margin-bottom:.9rem}
+    .spicy{color:#ff5555;font-size:.7rem;margin-left:3px}
+    .card-foot{display:flex;justify-content:space-between;align-items:center;padding-top:.8rem;border-top:1px solid var(--border)}
+    .c-price{font-family:var(--font-display);font-size:1.1rem;color:var(--accent);font-weight:700}
+    .c-badge{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;padding:3px 8px;background:rgba(255,140,0,.08);border:1px solid rgba(255,140,0,.2);border-radius:2px;color:var(--accent);font-family:var(--font-body)}
+    .c-badge.veg{background:rgba(0,200,80,.08);border-color:rgba(0,200,80,.28);color:#00c850}
+
+    /* ORDER CTA */
+    .order-cta{text-align:center;padding:5rem 5%;background:linear-gradient(135deg,#0f0f0f 0%,#1a0f00 100%);border-top:1px solid var(--border);position:relative;overflow:hidden}
+    .order-cta::before{content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(255,140,0,.07) 0%,transparent 65%);pointer-events:none}
+    .order-cta > *{position:relative;z-index:1}
+    .order-cta h2{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.8rem);margin:.5rem 0 .8rem}
+    .order-cta p{color:var(--text2);margin-bottom:2rem;font-size:.98rem}
+    .btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#0f0f0f;padding:15px 38px;font-size:.85rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-radius:2px;transition:all .3s;font-family:var(--font-body)}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(255,140,0,.45)}
+
+    /* LIGHTBOX */
+    .lightbox{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.96);align-items:center;justify-content:center;flex-direction:column;gap:.8rem}
+    .lightbox.open{display:flex}
+    .lb-inner{position:relative;max-width:88vw;max-height:78vh;text-align:center}
+    #lb-img{max-width:100%;max-height:72vh;object-fit:contain;border-radius:4px;display:block;margin:0 auto}
+    .lb-cap{margin-top:.8rem}
+    #lb-name{font-family:var(--font-display);font-size:1.2rem;color:var(--text2)}
+    #lb-price{color:var(--accent);font-size:1.2rem;font-family:var(--font-display);margin-left:12px}
+    #lb-close{position:fixed;top:1.5rem;right:2rem;font-size:2rem;color:var(--text2);cursor:pointer;z-index:10;transition:color .2s}
+    #lb-close:hover{color:var(--accent)}
+    .lb-nav{position:fixed;top:50%;transform:translateY(-50%);font-size:3rem;color:rgba(255,255,255,.3);cursor:pointer;padding:0 1.5rem;z-index:10;transition:color .2s}
+    .lb-nav:hover{color:var(--accent)}
+    #lb-prev{left:0}
+    #lb-next{right:0}
+
+    /* FOOTER */
+    footer{background:#080808;padding:3rem 5% 1.5rem;border-top:1px solid var(--border)}
+    .footer-row{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:2rem;max-width:1200px;margin:0 auto 2rem}
+    .f-brand .nav-logo{font-family:var(--font-display);font-size:1.4rem;color:var(--accent);font-weight:700;letter-spacing:1px;display:block;margin-bottom:.8rem}
+    .f-brand .nav-logo span{color:var(--text)}
+    .f-brand p{font-size:.83rem;color:var(--text3);max-width:240px;line-height:1.8}
+    .f-col h4{font-family:var(--font-display);font-size:.9rem;margin-bottom:.9rem;padding-bottom:.6rem;border-bottom:1px solid var(--border);position:relative}
+    .f-col h4::after{content:'';position:absolute;bottom:-1px;left:0;width:26px;height:2px;background:var(--accent)}
+    .f-col ul{display:flex;flex-direction:column;gap:.55rem}
+    .f-col ul a{font-size:.82rem;color:var(--text3);transition:color .2s;display:flex;align-items:center;gap:5px}
+    .f-col ul a::before{content:'›';color:var(--accent)}
+    .f-col ul a:hover{color:var(--text)}
+    .f-bottom{max-width:1200px;margin:0 auto;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem}
+    .f-bottom p{font-size:.76rem;color:var(--text3)}
+    .f-bottom span{color:var(--accent)}
+
+    @media(max-width:900px){.nav-links{display:none}.hamburger{display:flex}}
+    @media(max-width:600px){.cards-grid{grid-template-columns:1fr 1fr}.card-img{height:165px}}
+    @media(max-width:420px){.cards-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="nav-logo">B Reddy <span>Biryani's</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="#biryani">Biryani</a></li>
+    <li><a href="#starters">Starters</a></li>
+    <li><a href="index.html#location">Location</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" aria-label="Toggle theme"></button>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="#biryani">Biryani</a>
+  <a href="#starters">Starters</a>
+  <a href="index.html#location">Location</a>
+</div>
+
+<div class="menu-page">
+
+  <!-- HERO -->
+  <div class="menu-hero">
+    <div class="menu-hero-content">
+      <span class="section-label">Full Menu</span>
+      <h1>Our Complete Menu</h1>
+      <div class="section-divider center"></div>
+      <p>Every dish crafted with passion, tradition, and the finest Hyderabadi ingredients. Click any item to zoom in.</p>
+    </div>
+  </div>
+
+  <!-- STICKY CATEGORIES -->
+  <div class="menu-categories">
+    <button class="cat-btn active" data-cat="all">All</button>
+    <button class="cat-btn" data-cat="biryani">🍚 Biryani</button>
+    <button class="cat-btn" data-cat="starters">🔥 Starters</button>
+    <button class="cat-btn" data-cat="tandoor">🪔 Tandoor</button>
+    <button class="cat-btn" data-cat="curries">🍲 Curries</button>
+    <button class="cat-btn" data-cat="breads">🫓 Breads</button>
+    <button class="cat-btn" data-cat="rice">🍳 Rice & Sides</button>
+    <button class="cat-btn" data-cat="desserts">🍮 Desserts</button>
+    <button class="cat-btn" data-cat="drinks">🥤 Drinks</button>
+  </div>
+
+  <!-- ════ BIRYANI ════ -->
+  <div class="menu-section reveal" id="biryani" data-category="biryani">
+    <div class="section-head">
+      <h2>🍚 Biryani</h2>
+      <span class="s-count">6 items</span>
+    </div>
+    <div class="cards-grid">
+
+      <div class="dish-card"
+        data-name="Chicken Dum Biryani" data-price="₹220"
+        data-img="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=85" alt="Chicken Dum Biryani — slow-cooked Hyderabadi style">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.9)</span></div>
+          <h3>Chicken Dum Biryani <span class="spicy">🌶🌶</span></h3>
+          <p>Slow-cooked in a sealed handi over charcoal — saffron-marinated chicken, aged basmati, crispy fried onions and whole spices.</p>
+          <div class="card-foot"><span class="c-price">₹220</span><span class="c-badge">Bestseller</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Mutton Dum Biryani" data-price="₹320"
+        data-img="https://unsplash.com/photos/a-wooden-tray-with-a-cake-on-top-of-it-9dlEpbVKV7w">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1695655853138-3c7b17800960?w=600&q=85" alt="Mutton Dum Biryani">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.8)</span></div>
+          <h3>Mutton Dum Biryani <span class="spicy">🌶🌶</span></h3>
+          <p>Bone-in mutton braised with kewra water, mace and rose water, layered with long-grain basmati.</p>
+          <div class="card-foot"><span class="c-price">₹320</span><span class="c-badge">Chef's Pick</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Prawn Dum Biryani" data-price="₹360"
+        data-img="https://images.unsplash.com/photo-1642821373181-696a54913e93?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1642821373181-696a54913e93?w=600&q=85" alt="Prawn Biryani">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star e">★</span><span class="rating-num">(4.6)</span></div>
+          <h3>Prawn Dum Biryani <span class="spicy">🌶🌶🌶</span></h3>
+          <p>Coastal-spiced tiger prawns with green masala layered on saffron basmati — bold and aromatic.</p>
+          <div class="card-foot"><span class="c-price">₹360</span><span class="c-badge">Seasonal</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Paneer Dum Biryani" data-price="₹200"
+        data-img="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=600&q=85" alt="Paneer Biryani">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.7)</span></div>
+          <h3>Paneer Dum Biryani</h3>
+          <p>Saffron-marinated cottage cheese with biryani masala, rose water and fried cashews on basmati.</p>
+          <div class="card-foot"><span class="c-price">₹200</span><span class="c-badge veg">Veg</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Egg Dum Biryani" data-price="₹180"
+        data-img="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=85" alt="Egg Biryani">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star e">★</span><span class="rating-num">(4.4)</span></div>
+          <h3>Egg Dum Biryani <span class="spicy">🌶</span></h3>
+          <p>Masala-roasted boiled eggs layered on aromatic dum rice with crispy fried onions and fresh mint.</p>
+          <div class="card-foot"><span class="c-price">₹180</span><span class="c-badge">Value</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Veg Dum Biryani" data-price="₹170"
+        data-img="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600&q=85" alt="Veg Biryani">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star e">★</span><span class="rating-num">(4.3)</span></div>
+          <h3>Veg Dum Biryani</h3>
+          <p>Mixed seasonal vegetables slow-cooked with biryani masala, saffron ghee and topped with fried cashews.</p>
+          <div class="card-foot"><span class="c-price">₹170</span><span class="c-badge veg">Veg</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════ STARTERS ════ -->
+  <div class="menu-section reveal" id="starters" data-category="starters">
+    <div class="section-head">
+      <h2>🔥 Starters</h2>
+      <span class="s-count">6 items</span>
+    </div>
+    <div class="cards-grid">
+
+      <div class="dish-card"
+        data-name="Chicken 65" data-price="₹180"
+        data-img="https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=600&q=85" alt="Chicken 65 — crispy fried starter">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.9)</span></div>
+          <h3>Chicken 65 <span class="spicy">🌶🌶🌶</span></h3>
+          <p>Our legendary crispy deep-fried chicken tossed with curry leaves, green chillies and house spice blend.</p>
+          <div class="card-foot"><span class="c-price">₹180</span><span class="c-badge">Iconic</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Chicken Lollipop" data-price="₹200"
+        data-img="https://images.unsplash.com/photo-1619898804406-eff30ce69d75?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1619898804406-eff30ce69d75?w=600&q=85" alt="Chicken Lollipop">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star e">★</span><span class="rating-num">(4.5)</span></div>
+          <h3>Chicken Lollipop <span class="spicy">🌶🌶</span></h3>
+          <p>6 pieces crispy Indo-Chinese style drumettes served with tangy sriracha mayo dipping sauce.</p>
+          <div class="card-foot"><span class="c-price">₹200</span><span class="c-badge">Popular</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Mutton Seekh Kebab" data-price="₹260"
+        data-img="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600&q=85" alt="Mutton Seekh Kebab on skewers">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.7)</span></div>
+          <h3>Mutton Seekh Kebab</h3>
+          <p>Hand-mixed minced mutton on skewers grilled in tandoor. Served with mint-yoghurt chutney.</p>
+          <div class="card-foot"><span class="c-price">₹260</span><span class="c-badge">Tandoor</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Hyderabadi Prawns Fry" data-price="₹280"
+        data-img="https://images.unsplash.com/photo-1559526324-593bc073d938?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1559526324-593bc073d938?w=600&q=85" alt="Hyderabadi Prawns Fry">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.8)</span></div>
+          <h3>Hyderabadi Prawns Fry <span class="spicy">🌶🌶</span></h3>
+          <p>Jumbo prawns tossed in fiery Hyderabadi masala with curry leaves and crispy fried onions.</p>
+          <div class="card-foot"><span class="c-price">₹280</span><span class="c-badge">Spicy</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Mushroom 65" data-price="₹160"
+        data-img="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=85" alt="Mushroom 65 — crispy veg starter">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star e">★</span><span class="rating-num">(4.4)</span></div>
+          <h3>Mushroom 65 <span class="spicy">🌶🌶</span></h3>
+          <p>Crispy batter-fried button mushrooms tossed in spicy 65 masala with fresh curry leaves.</p>
+          <div class="card-foot"><span class="c-price">₹160</span><span class="c-badge veg">Veg</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Veg Shammi Kebab" data-price="₹150"
+        data-img="https://images.unsplash.com/photo-1645177628172-a5469b77f9c8?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1645177628172-a5469b77f9c8?w=600&q=85" alt="Veg Shammi Kebab">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star e">★</span><span class="rating-num">(4.3)</span></div>
+          <h3>Veg Shammi Kebab</h3>
+          <p>Chana dal and potato patties spiced with biryani masala, shallow-fried to golden perfection.</p>
+          <div class="card-foot"><span class="c-price">₹150</span><span class="c-badge veg">Veg</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════ TANDOOR ════ -->
+  <div class="menu-section reveal" id="tandoor" data-category="tandoor">
+    <div class="section-head">
+      <h2>🪔 Tandoor Specialties</h2>
+      <span class="s-count">4 items</span>
+    </div>
+    <div class="cards-grid">
+
+      <div class="dish-card"
+        data-name="Tandoori Chicken" data-price="₹350 / ₹600"
+        data-img="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600&q=85" alt="Tandoori Chicken — clay oven roasted">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.9)</span></div>
+          <h3>Tandoori Chicken</h3>
+          <p>Half / Full — overnight marinated in spiced yoghurt and roasted to perfection in a clay oven.</p>
+          <div class="card-foot"><span class="c-price">₹350 / ₹600</span><span class="c-badge">Classic</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Chicken Tikka" data-price="₹280"
+        data-img="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&q=85" alt="Chicken Tikka on skewers">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.8)</span></div>
+          <h3>Chicken Tikka <span class="spicy">🌶🌶</span></h3>
+          <p>Boneless chicken cubes in tandoori masala grilled on skewers in a high-heat clay oven.</p>
+          <div class="card-foot"><span class="c-price">₹280</span><span class="c-badge">Smoky</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Paneer Tikka" data-price="₹220"
+        data-img="https://images.unsplash.com/photo-1645177628172-a5469b77f9c8?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1645177628172-a5469b77f9c8?w=600&q=85" alt="Paneer Tikka — grilled cottage cheese">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star e">★</span><span class="rating-num">(4.5)</span></div>
+          <h3>Paneer Tikka</h3>
+          <p>Smoky grilled cottage cheese with bell peppers and onions, served with mint chutney.</p>
+          <div class="card-foot"><span class="c-price">₹220</span><span class="c-badge veg">Veg</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Fish Tikka" data-price="₹280"
+        data-img="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=85" alt="Fish Tikka — tandoor grilled fish">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star e">★</span><span class="rating-num">(4.4)</span></div>
+          <h3>Fish Tikka</h3>
+          <p>Marinated fish pieces grilled in tandoor with ajwain, lemon and fresh herbs. Served with dip.</p>
+          <div class="card-foot"><span class="c-price">₹280</span><span class="c-badge">Seafood</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════ CURRIES ════ -->
+  <div class="menu-section reveal" id="curries" data-category="curries">
+    <div class="section-head">
+      <h2>🍲 Curries & Gravies</h2>
+      <span class="s-count">6 items</span>
+    </div>
+    <div class="cards-grid">
+
+      <div class="dish-card"
+        data-name="Hyderabadi Chicken Curry" data-price="₹240"
+        data-img="https://images.unsplash.com/photo-1574653853027-5382a3d23a15?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1574653853027-5382a3d23a15?w=600&q=85" alt="Hyderabadi Chicken Curry">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.8)</span></div>
+          <h3>Hyderabadi Chicken Curry <span class="spicy">🌶🌶</span></h3>
+          <p>Rich onion-tomato gravy with freshly ground masalas, coconut and a touch of charcoal smoke.</p>
+          <div class="card-foot"><span class="c-price">₹240</span><span class="c-badge">Signature</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Mutton Korma" data-price="₹340"
+        data-img="https://images.unsplash.com/photo-1548943487-a2e4e43b4853?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1548943487-a2e4e43b4853?w=600&q=85" alt="Mutton Korma — rich gravy">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.7)</span></div>
+          <h3>Mutton Korma</h3>
+          <p>Slow-braised mutton in a velvety almond-saffron gravy with whole spices. Best with naan.</p>
+          <div class="card-foot"><span class="c-price">₹340</span><span class="c-badge">Rich</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Murgh Makhani" data-price="₹250"
+        data-img="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=600&q=85" alt="Butter Chicken — Murgh Makhani">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.8)</span></div>
+          <h3>Murgh Makhani</h3>
+          <p>Tender tandoori chicken in a creamy tomato-butter gravy — mildly spiced and deeply satisfying.</p>
+          <div class="card-foot"><span class="c-price">₹250</span><span class="c-badge">Mild</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Dal Makhani" data-price="₹160"
+        data-img="https://images.unsplash.com/photo-1546833998-877b37c2e5c6?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1546833998-877b37c2e5c6?w=600&q=85" alt="Dal Makhani — black lentil curry">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.9)</span></div>
+          <h3>Dal Makhani</h3>
+          <p>Overnight slow-cooked black lentils with generous desi butter, cream and a smoky coal finish.</p>
+          <div class="card-foot"><span class="c-price">₹160</span><span class="c-badge veg">Veg</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Palak Paneer" data-price="₹190"
+        data-img="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=85" alt="Palak Paneer — spinach and cottage cheese">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star e">★</span><span class="rating-num">(4.5)</span></div>
+          <h3>Palak Paneer</h3>
+          <p>Cottage cheese cubes in silky spinach gravy seasoned with aromatic cumin and garam masala.</p>
+          <div class="card-foot"><span class="c-price">₹190</span><span class="c-badge veg">Veg</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Mirchi Ka Salan" data-price="₹80"
+        data-img="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=85" alt="Mirchi Ka Salan — the iconic biryani side">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.9)</span></div>
+          <h3>Mirchi Ka Salan <span class="spicy">🌶</span></h3>
+          <p>The iconic Hyderabadi biryani side — long chillies in tangy peanut-sesame-tamarind gravy.</p>
+          <div class="card-foot"><span class="c-price">₹80</span><span class="c-badge veg">Side</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════ BREADS ════ -->
+  <div class="menu-section reveal" id="breads" data-category="breads">
+    <div class="section-head">
+      <h2>🫓 Breads</h2>
+      <span class="s-count">4 items</span>
+    </div>
+    <div class="cards-grid">
+
+      <div class="dish-card"
+        data-name="Butter Naan" data-price="₹40"
+        data-img="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=85" alt="Butter Naan — tandoor baked bread">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.8)</span></div>
+          <h3>Butter Naan</h3>
+          <p>Soft leavened bread baked on clay oven walls, glazed with melted desi butter fresh off the tandoor.</p>
+          <div class="card-foot"><span class="c-price">₹40</span><span class="c-badge veg">Classic</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Garlic Naan" data-price="₹50"
+        data-img="https://images.unsplash.com/photo-1604908177522-5f91d766b5b3?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1604908177522-5f91d766b5b3?w=600&q=85" alt="Garlic Naan — roasted garlic bread">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.9)</span></div>
+          <h3>Garlic Naan</h3>
+          <p>Naan topped with roasted garlic, fresh coriander and a generous brush of white butter.</p>
+          <div class="card-foot"><span class="c-price">₹50</span><span class="c-badge veg">Popular</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Laccha Paratha" data-price="₹45"
+        data-img="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&q=85" alt="Laccha Paratha — multi-layered flatbread">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star e">★</span><span class="rating-num">(4.5)</span></div>
+          <h3>Laccha Paratha</h3>
+          <p>Flaky multi-layered whole wheat paratha with crispy edges — pairs perfectly with any curry.</p>
+          <div class="card-foot"><span class="c-price">₹45</span><span class="c-badge veg">Veg</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Sheermal" data-price="₹55"
+        data-img="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=85" alt="Sheermal — Hyderabadi saffron bread">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.8)</span></div>
+          <h3>Sheermal</h3>
+          <p>Hyderabadi saffron-milk flatbread — mildly sweet, soft and aromatic. A royal heritage bread.</p>
+          <div class="card-foot"><span class="c-price">₹55</span><span class="c-badge veg">Heritage</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════ RICE & SIDES ════ -->
+  <div class="menu-section reveal" id="rice" data-category="rice">
+    <div class="section-head">
+      <h2>🍳 Rice & Sides</h2>
+      <span class="s-count">3 items</span>
+    </div>
+    <div class="cards-grid">
+
+      <div class="dish-card"
+        data-name="Jeera Rice" data-price="₹100"
+        data-img="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&q=85" alt="Jeera Rice — cumin basmati">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star e">★</span><span class="rating-num">(4.4)</span></div>
+          <h3>Jeera Rice</h3>
+          <p>Basmati rice tempered with whole cumin seeds, ghee and golden fried cashews.</p>
+          <div class="card-foot"><span class="c-price">₹100</span><span class="c-badge veg">Veg</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Burani Raita" data-price="₹60"
+        data-img="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=85" alt="Burani Raita — chilled yoghurt">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.9)</span></div>
+          <h3>Burani Raita</h3>
+          <p>Chilled yoghurt with garlic, roasted cumin and fresh mint — the essential biryani companion.</p>
+          <div class="card-foot"><span class="c-price">₹60</span><span class="c-badge veg">Side</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Hyderabadi Shorba" data-price="₹80"
+        data-img="https://images.unsplash.com/photo-1546833998-877b37c2e5c6?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1546833998-877b37c2e5c6?w=600&q=85" alt="Hyderabadi Shorba — spiced broth">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.7)</span></div>
+          <h3>Hyderabadi Shorba</h3>
+          <p>Aromatic mutton broth slow-simmered with whole spices — best sipped alongside biryani.</p>
+          <div class="card-foot"><span class="c-price">₹80</span><span class="c-badge">Side</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════ DESSERTS ════ -->
+  <div class="menu-section reveal" id="desserts" data-category="desserts">
+    <div class="section-head">
+      <h2>🍮 Desserts</h2>
+      <span class="s-count">4 items</span>
+    </div>
+    <div class="cards-grid">
+
+      <div class="dish-card"
+        data-name="Double Ka Meetha" data-price="₹120"
+        data-img="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=85" alt="Double Ka Meetha — Hyderabadi bread pudding">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.9)</span></div>
+          <h3>Double Ka Meetha</h3>
+          <p>Hyderabadi bread pudding — fried bread soaked in reduced saffron milk, topped with dry fruits.</p>
+          <div class="card-foot"><span class="c-price">₹120</span><span class="c-badge veg">Heritage</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Qubani Ka Meetha" data-price="₹130"
+        data-img="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=85" alt="Qubani Ka Meetha — apricot dessert">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.8)</span></div>
+          <h3>Qubani Ka Meetha</h3>
+          <p>Dried apricot compote with fresh cream — a timeless Hyderabadi royal dessert experience.</p>
+          <div class="card-foot"><span class="c-price">₹130</span><span class="c-badge veg">Traditional</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Malai Kulfi" data-price="₹100"
+        data-img="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=85" alt="Malai Kulfi — Indian ice cream on stick">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.8)</span></div>
+          <h3>Malai Kulfi</h3>
+          <p>Creamy dense Indian ice cream with cardamom, pistachio and rose water — served on a stick.</p>
+          <div class="card-foot"><span class="c-price">₹100</span><span class="c-badge veg">Cold</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Phirni" data-price="₹90"
+        data-img="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=85" alt="Phirni — ground rice pudding in matka">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star e">★</span><span class="rating-num">(4.4)</span></div>
+          <h3>Phirni</h3>
+          <p>Chilled ground rice pudding with saffron and rose water — served chilled in an earthen matka.</p>
+          <div class="card-foot"><span class="c-price">₹90</span><span class="c-badge veg">Chilled</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════ DRINKS ════ -->
+  <div class="menu-section reveal" id="drinks" data-category="drinks">
+    <div class="section-head">
+      <h2>🥤 Drinks & Beverages</h2>
+      <span class="s-count">4 items</span>
+    </div>
+    <div class="cards-grid">
+
+      <div class="dish-card"
+        data-name="Hyderabadi Irani Chai" data-price="₹40"
+        data-img="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600&q=85" alt="Hyderabadi Irani Chai — milky tea">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(5.0)</span></div>
+          <h3>Hyderabadi Irani Chai</h3>
+          <p>The city's iconic milky tea — slow-brewed with Irani technique and condensed milk. A must-try.</p>
+          <div class="card-foot"><span class="c-price">₹40</span><span class="c-badge veg">Hot</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Sweet Lassi" data-price="₹70"
+        data-img="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=85" alt="Sweet Lassi — chilled yoghurt drink">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.8)</span></div>
+          <h3>Sweet Lassi</h3>
+          <p>Thick chilled yoghurt lassi with rose water and cardamom. The perfect biryani cooldown.</p>
+          <div class="card-foot"><span class="c-price">₹70</span><span class="c-badge veg">Cold</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Masala Nimbu Pani" data-price="₹50"
+        data-img="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=85" alt="Masala Nimbu Pani — spiced lemonade">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star e">★</span><span class="rating-num">(4.5)</span></div>
+          <h3>Masala Nimbu Pani</h3>
+          <p>Fresh lemon water with black salt, roasted cumin and mint — house special spiced lemonade.</p>
+          <div class="card-foot"><span class="c-price">₹50</span><span class="c-badge veg">Cold</span></div>
+        </div>
+      </div>
+
+      <div class="dish-card"
+        data-name="Virgin Mojito" data-price="₹80"
+        data-img="https://images.unsplash.com/photo-1541614101331-1a5a3a194e92?w=1400&q=90">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1541614101331-1a5a3a194e92?w=600&q=85" alt="Virgin Mojito — mint lime drink">
+          <div class="card-zoom">🔍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="rating-num">(4.7)</span></div>
+          <h3>Virgin Mojito</h3>
+          <p>Fresh mint, lime, sugar syrup and sparkling water — served over crushed ice.</p>
+          <div class="card-foot"><span class="c-price">₹80</span><span class="c-badge veg">Cold</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ORDER CTA -->
+  <div class="order-cta">
+    <span class="section-label">Ready to Order?</span>
+    <h2>Hungry? Order Online Now</h2>
+    <p>Hot, fresh Hyderabadi biryani delivered to your doorstep in 30 minutes.</p>
+    <a href="https://www.zomato.com/hyderabad/b-reddy-biryanis-narapally" target="_blank" rel="noopener" class="btn-primary">Order on Zomato ↗</a>
+  </div>
+
+</div><!-- /menu-page -->
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" role="dialog" aria-label="Dish preview">
+  <button id="lb-close" aria-label="Close">✕</button>
+  <button id="lb-prev" class="lb-nav" aria-label="Previous">‹</button>
+  <div class="lb-inner">
+    <img id="lb-img" src="" alt="">
+    <div class="lb-cap">
+      <span id="lb-name"></span>
+      <span id="lb-price"></span>
+    </div>
+  </div>
+  <button id="lb-next" class="lb-nav" aria-label="Next">›</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-row">
+    <div class="f-brand">
+      <a href="index.html" class="nav-logo">B Reddy <span>Biryani's</span></a>
+      <p>Narapally's most beloved biryani destination — where every grain of rice tells a story.</p>
+    </div>
+    <div class="f-col">
+      <h4>Sections</h4>
+      <ul>
+        <li><a href="#biryani">Biryani</a></li>
+        <li><a href="#starters">Starters</a></li>
+        <li><a href="#tandoor">Tandoor</a></li>
+        <li><a href="#curries">Curries</a></li>
+        <li><a href="#desserts">Desserts</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Visit Us</h4>
+      <ul>
+        <li><a href="index.html">Back to Home</a></li>
+        <li><a href="index.html#location">Directions</a></li>
+        <li><a href="https://www.zomato.com/hyderabad/b-reddy-biryanis-narapally" target="_blank">Order on Zomato</a></li>
+        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <p>&copy; 2025 <span>B Reddy Biryani's</span>. All rights reserved. Narapally, Hyderabad.</p>
+    <p>Open Daily <span>11AM – 11PM</span></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // Build card data
+  const allCards = Array.from(document.querySelectorAll('.dish-card'));
+  let currentIdx = 0;
+
+  function openLB(idx) {
+    currentIdx = idx;
+    const c = allCards[idx];
+    document.getElementById('lb-img').src = c.dataset.img;
+    document.getElementById('lb-name').textContent = c.dataset.name;
+    document.getElementById('lb-price').textContent = c.dataset.price;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLB() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function navLB(dir) {
+    const visible = allCards.filter(c => {
+      const sec = c.closest('.menu-section');
+      return sec && sec.style.display !== 'none';
+    });
+    const pos = visible.indexOf(allCards[currentIdx]);
+    const next = visible[(pos + dir + visible.length) % visible.length];
+    currentIdx = allCards.indexOf(next);
+    document.getElementById('lb-img').src = next.dataset.img;
+    document.getElementById('lb-name').textContent = next.dataset.name;
+    document.getElementById('lb-price').textContent = next.dataset.price;
+  }
+
+  allCards.forEach((c, i) => c.addEventListener('click', () => openLB(i)));
+  document.getElementById('lb-close').addEventListener('click', closeLB);
+  document.getElementById('lb-prev').addEventListener('click', () => navLB(-1));
+  document.getElementById('lb-next').addEventListener('click', () => navLB(1));
+  document.getElementById('lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLB(); });
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'Escape') closeLB();
+    if (e.key === 'ArrowLeft') navLB(-1);
+    if (e.key === 'ArrowRight') navLB(1);
+  });
+</script>
+</body>
+</html>
